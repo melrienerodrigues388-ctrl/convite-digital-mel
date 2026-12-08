@@ -97,13 +97,13 @@ var WHATSAPP = "5564993330530";
 // campos: [rótulo, tipo, {o:opcional, c:só no convite completo}]
 var TYPES = {
   aniv:{i:"🎂",n:"Aniversário",t:"aniversário",s:"SOBRE O ANIVERSÁRIO",f:[
-    ["Nome do aniversariante","text"],["Idade que vai fazer","number"],["Sugestão de presente","text",{o:1,c:1}]]},
+    ["Nome do aniversariante","text"],["Idade que vai fazer","number"],["Frase curta do seu gosto","text",{o:1}],["Sugestão de presente","text",{o:1,c:1}]]},
   cha:{i:"🍼",n:"Chá de bebê",t:"chá de bebê",s:"SOBRE O CHÁ DE BEBÊ",f:[
     ["Nome do(s) bebê(s)","text"],["Frase do seu gosto","text",{o:1}],["Sugestões de presentes","text",{o:1,c:1}]]},
   cas:{i:"💍",n:"Casamento",t:"casamento",s:"SOBRE O CASAMENTO",f:[
-    ["Nome dos noivos","text"],["Dress code (se houver)","text",{o:1}]]},
+    ["Nome dos noivos","text"],["Frase do seu gosto","text",{o:1}]]},
   bat:{i:"🕊️",n:"Batizado",t:"batizado",s:"SOBRE O BATIZADO",f:[
-    ["Nome de quem será batizado(a)","text"],["Nome dos pais","text"],["Tema","text",{o:1}]]}
+    ["Nome de quem será batizado(a)","text"],["Frase do seu gosto","text",{o:1}]]}
 };
 var cur=null, mode=null;
 var $=function(id){return document.getElementById(id)};
