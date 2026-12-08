@@ -62,7 +62,7 @@ body[data-mode="simples"] .conly{display:none}
   <div class="card hidden rest" id="common"><h2 id="locTitle">4. Data, hora e local</h2>
     <div class="row">
       <div><label for="data" id="ldata">Data</label><input type="date" id="data" data-req></div>
-      <div><label for="hora" id="lhora">Hora</label><input type="time" id="hora" data-req></div>
+      <div><label for="hora" id="lhora">Hora</label><select id="hora" data-req></select></div>
     </div>
     <div id="addr"></div>
     <div class="conly"><label for="link">Link da localização <small>(opcional, se não tiver eu peço depois)</small></label>
@@ -72,7 +72,7 @@ body[data-mode="simples"] .conly{display:none}
       <div id="recep" class="sub hidden">
         <label for="rnome">Nome do local da recepção <small>(opcional)</small></label><input id="rnome">
         <div id="raddr"></div>
-        <label for="rhora">Hora da recepção <small>(opcional)</small></label><input type="time" id="rhora">
+        <label for="rhora">Hora da recepção <small>(opcional)</small></label><select id="rhora"></select>
         <div class="conly"><label for="rlink">Link da localização da recepção <small>(opcional)</small></label><input id="rlink" inputmode="url"></div>
       </div>
     </div>
@@ -118,6 +118,12 @@ function addrHTML(p){
 }
 $("addr").innerHTML=addrHTML("");
 $("raddr").innerHTML=addrHTML("r");
+(function(){
+  var h='<option value="">Escolha…</option>';
+  for(var i=6;i<30;i++){for(var m=0;m<60;m+=15){
+    var t=("0"+(i%24)).slice(-2)+":"+("0"+m).slice(-2);h+='<option>'+t+'</option>';}}
+  $("hora").innerHTML=h;$("rhora").innerHTML=h;
+})();
 var addrStr=function(p){return v(p+"rua")+", "+v(p+"num")+", "+v(p+"bairro")+", "+v(p+"cidade")+" - "+v(p+"uf").toUpperCase()};
 
 Object.keys(TYPES).forEach(function(k){
@@ -164,7 +170,7 @@ function fmtDate(s){var p=s.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0
 
 function build(){
   var t=TYPES[cur],L=[],comp=mode==="completo";
-  L.push("💌 *NOVO PEDIDO – CONVITE DIGITAL*","━━━━━━━━━━━━━━","",
+  L.push("💌 *DADOS PARA PRODUÇÃO DO CONVITE*","━━━━━━━━━━━━━━","",
     t.i+" *Evento:* "+t.n,"🎟️ *Convite:* "+(comp?"Completo":"Simples"),"");
   L.push("✨ *"+t.s+"*");
   t.f.forEach(function(f,i){
